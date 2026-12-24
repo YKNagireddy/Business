@@ -5,7 +5,7 @@ const LINKS = [
   { id: 'about', label: 'About' },
   { id: 'achievements', label: 'Achievements' },
   { id: 'companies', label: 'Companies' },
-  { id: 'stats', label: 'Network' },
+  // { id: 'stats', label: 'Network' },
   { id: 'members', label: 'Network' },
   { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
@@ -37,10 +37,17 @@ const Navbar = () => {
   }, []);
 
   const goTo = (id) => {
-    setMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
-  };
+  setMenuOpen(false);
+
+  const el = document.getElementById(id);
+
+  if (el) {
+    el.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }
+};
 
   return (
     <div

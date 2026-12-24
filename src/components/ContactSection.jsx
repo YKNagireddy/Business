@@ -1,4 +1,5 @@
 import React from 'react';
+import Statistics from './Statistics';
 
 const ContactSection = () => {
   return (
@@ -8,10 +9,12 @@ const ContactSection = () => {
         <h2 className="font-display font-semibold text-3xl md:text-4xl text-white text-center mb-4">
           Let's connect
         </h2>
-        <p className="text-white/60 font-body text-center max-w-lg mx-auto mb-12 text-sm md:text-base">
+        <p className="text-white/60 font-body text-center max-w-lg mx-auto mb-5 text-sm md:text-base">
           Have a business to add to the network, or want to explore a partnership?
           Send a message below.
         </p>
+
+        <Statistics />
 
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-10">
           {/* Direct contact info */}
