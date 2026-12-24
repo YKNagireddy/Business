@@ -9,7 +9,7 @@ const Footer = () => {
 
         <div className="flex gap-6 text-xs text-white/50 font-body uppercase tracking-wide">
           <a href="#home" className="hover:text-gold transition">Home</a>
-          <a href="#members" className="hover:text-gold transition">Members</a>
+          <a href="#members" className="hover:text-gold transition">Network</a>
           <a href="#contact" className="hover:text-gold transition">Contact</a>
         </div>
 
