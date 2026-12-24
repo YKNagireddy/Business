@@ -6,7 +6,7 @@ const LINKS = [
   { id: 'achievements', label: 'Achievements' },
   { id: 'companies', label: 'Companies' },
   { id: 'stats', label: 'Network' },
-  { id: 'members', label: 'BNI Members' },
+  { id: 'members', label: 'Network' },
   { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];

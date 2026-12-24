@@ -24,10 +24,10 @@ const ContactSection = () => {
             </div>
             <div className="flex items-center gap-3 text-white/80 text-sm font-body">
               <i className="bi bi-telephone-fill text-gold text-lg" />
-              <a href="tel:+917036089669" className="hover:text-gold transition">
+              {/* <a href="tel:+917036089669" className="hover:text-gold transition">
                 +91 7036089669
-              </a>
-              <span className="text-white/30">/</span>
+              </a> */}
+              {/* <span className="text-white/30">/</span> */}
               <a href="tel:+918886089669" className="hover:text-gold transition">
                 +91 8886089669
               </a>

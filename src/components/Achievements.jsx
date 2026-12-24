@@ -19,8 +19,8 @@ const ACHIEVEMENTS = [
   },
   {
     icon: '◆',
-    title: 'Active BNI connector',
-    desc: 'Maintains a trusted referral network of 45+ business owners across industries.',
+    title: 'Active connector',
+    desc: 'Maintains a trusted referral network of 1000+ business owners across industries.',
   },
 ];
 

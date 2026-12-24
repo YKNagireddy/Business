@@ -6,7 +6,7 @@ const TESTIMONIALS = [
     quote:
       'Santhosh brings a rare mix of strategic clarity and genuine care for the people he works with.',
     name: 'Business Associate',
-    role: 'BNI Network Member',
+    role: 'Network Member',
   },
   {
     quote:
