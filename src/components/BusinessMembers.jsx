@@ -198,9 +198,9 @@ const BusinessMembers = ({
 
         return matchingKeywords.length > 0
           ? {
-              ...category,
-              keywords: matchingKeywords,
-            }
+            ...category,
+            keywords: matchingKeywords,
+          }
           : null;
       })
       .filter(Boolean);
@@ -215,7 +215,7 @@ const BusinessMembers = ({
     1,
     Math.ceil(
       filteredCategories.length /
-        ITEMS_PER_PAGE
+      ITEMS_PER_PAGE
     )
   );
 
@@ -749,28 +749,38 @@ const BusinessMembers = ({
                         duration-300
                       "
                     >
+
                       {image && (
                         <div className="
-                          w-full
-                          overflow-hidden
-                          bg-gray-100
-                        ">
-                          <img
-                            src={image}
-                            alt={category.name}
-                            className="
-                              w-full
-                              h-full
-                              // object-cover
-                              // group-hover:scale-105
-                              transition-transform
-                              duration-500
-                            "
-                          />
+    relative
+    mx-2 mt-2
+    h-40
+  ">
+                          <div className="
+      relative
+      w-full
+      h-full
+      rounded-2xl
+      overflow-hidden
+      bg-white
+    ">
+                            <img
+                              src={image}
+                              alt={category.name}
+                              className="
+          w-full
+          h-full
+          object-cover
+          transition-transform
+          duration-500
+          group-hover:scale-110
+        "
+                            />
+                          </div>
                         </div>
                       )}
 
-                      <div className={`${!image} ? : p-5`}>
+                      <div className={`${!image} ? : p-4`}>
 
                         {!image && (<h3 className="
                           text-lg
@@ -780,7 +790,7 @@ const BusinessMembers = ({
                           transition
                         ">
                           {category.name}
-                        </h3>) }
+                        </h3>)}
 
                         <p className="
                           text-sm
@@ -890,10 +900,9 @@ const BusinessMembers = ({
                           font-mono
                           font-semibold
                           transition
-                          ${
-                            page === currentPage
-                              ? "bg-gold text-ink"
-                              : "bg-white border border-paper-line text-slate hover:border-gold"
+                          ${page === currentPage
+                            ? "bg-gold text-ink"
+                            : "bg-white border border-paper-line text-slate hover:border-gold"
                           }
                         `}
                       >

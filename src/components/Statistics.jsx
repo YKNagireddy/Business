@@ -4,7 +4,7 @@ import React from 'react';
 const STATS = [
   { value: '10+', label: 'Years in business' },
   { value: '2', label: 'Companies founded' },
-  { value: '45+', label: 'BNI network members' },
+  { value: '1000+', label: 'Business members' },
   { value: '30+', label: 'Industries represented' },
 ];
 
