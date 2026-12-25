@@ -11,7 +11,7 @@ import HeroBanner from "./components/HeroBanner";
 import AboutFounder from "./components/AboutFounder";
 import Achievements from "./components/Achievements";
 import Companies from "./components/Companies";
-import Statistics from "./components/Statistics";
+// import Statistics from "./components/Statistics";
 import BusinessMembers from "./components/BusinessMembers";
 import Testimonials from "./components/Testimonials";
 import ContactSection from "./components/ContactSection";
