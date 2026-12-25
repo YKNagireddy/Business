@@ -1,4 +1,3 @@
-
 import React, {
   useMemo,
   useState,
@@ -11,29 +10,18 @@ import ContactAdminCard from "./ContactAdminCard";
 import SignupForm from "./SignupForm";
 import PaymentPage from "./PaymentPage";
 import LoginForm from "./LoginForm";
+import Carousel3D from "./Carousel3D";
 import ForgotPasswordForm from "./ForgotPasswordForm";
+import {
+  EXCEL_CATEGORIES,
+  API_CATEGORY_MAP,
+} from "./businessCategories";
 
 import { useAuth } from "../Context/AuthContext";
 
-import Agri from "../Assets/Agriculture.jpg";
-import Conve from "../Assets/Convearyes.jpg";
-import Engneer from "../Assets/Engneer.jpg";
-import Architect from "../Assets/Architect.jpg";
-import Apprales from "../Assets/Apparles.jpg";
+import { CATEGORY_IMAGES } from "./categoryImages";
 
-const ITEMS_PER_PAGE = 10;
-
-// -----------------------------------------------------------------------------
-// Category images
-// -----------------------------------------------------------------------------
-
-const CATEGORY_IMAGES = {
-  Agriculture: Agri,
-  "Conveyor Systems": Conve,
-  Engineering: Engneer,
-  Architecture: Architect,
-  Apparel: Apprales,
-};
+const ITEMS_PER_PAGE = 5;
 
 // -----------------------------------------------------------------------------
 // Get matching category image
@@ -129,42 +117,47 @@ const BusinessMembers = ({
   const categories = useMemo(() => {
     const map = new Map();
 
+    const addCategory = (name) => {
+      if (!map.has(name)) {
+        map.set(name, {
+          name,
+          count: 0,
+          memberKeywords: new Set(), // services a real member offers
+        });
+      }
+
+      return map.get(name);
+    };
+
+    // 1. All categories from the Excel file
+    Object.keys(EXCEL_CATEGORIES).forEach(addCategory);
+
+    // 2. Members from the API
     otherBusinessItems.forEach((item) => {
       item.companies?.forEach((company) => {
-        const name =
-          company.category?.trim() || "Other";
-
-        if (!map.has(name)) {
-          map.set(name, {
-            name,
-            count: 0,
-            keywords: new Set(),
-          });
-        }
-
-        const entry = map.get(name);
+        const apiName = company.category?.trim() || "Other";
+        const entry = addCategory(API_CATEGORY_MAP[apiName] || apiName);
 
         entry.count += 1;
 
-        (company.keywords || []).forEach(
-          (keyword) => {
-            entry.keywords.add(keyword);
-          }
-        );
+        (company.keywords || []).forEach((keyword) => {
+          entry.memberKeywords.add(keyword);
+        });
       });
     });
 
+    // 3. Member services first, then the Excel sub-categories
     return Array.from(map.values())
-      .map((category) => ({
-        ...category,
-        keywords: Array.from(
-          category.keywords
-        ).sort(),
-      }))
-      .sort((a, b) =>
-        a.name.localeCompare(b.name)
-      );
+      .map((category) => {
+        const fromMembers = Array.from(category.memberKeywords).sort();
+        const fromExcel = EXCEL_CATEGORIES[category.name] || [];
 
+        return {
+          ...category,
+          keywords: Array.from(new Set([...fromMembers, ...fromExcel])),
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
   }, [otherBusinessItems]);
 
   // ---------------------------------------------------------------------------
@@ -272,6 +265,14 @@ const BusinessMembers = ({
   };
 
   const handleSelectKeyword = (keyword) => {
+    // Do not ask for payment if no member offers this yet
+    if (!selectedCategory?.memberKeywords?.has(keyword)) {
+      window.alert(
+        `No member is listed for "${keyword}" yet. Please contact the chapter admin.`
+      );
+      return;
+    }
+
     setSelectedKeyword(keyword);
     setPaymentDone(false);
   };
@@ -713,122 +714,57 @@ const BusinessMembers = ({
           ) : (
 
             <>
-              {/* Category cards with matching images */}
+              {/* Rotating 3D category cards */}
 
-              <div className="
-                grid
-                grid-cols-1
-                sm:grid-cols-3
-                lg:grid-cols-4
-                xl:grid-cols-5
-                gap-6
-              ">
-                {paginatedCategories.map((category) => {
-                  const image = getCategoryImage(
-                    category.name
-                  );
+              <Carousel3D
+                key={`${currentPage}-${searchTerm}`}
+                items={paginatedCategories}
+                getKey={(category) => category.name}
+                getLabel={(category) => category.name}
+                onSelect={handleSelectCategory}
+                renderCard={(category) => {
+                  const image = getCategoryImage(category.name);
 
                   return (
-                    <button
-                      key={category.name}
-                      type="button"
-                      onClick={() =>
-                        handleSelectCategory(category)
-                      }
-                      className="
-                        group
-                        text-left
-                        bg-white
-                        rounded-2xl
-                        overflow-hidden
-                        border border-paper-line
-                        shadow-sm
-                        hover:shadow-lg
-                        hover:border-gold
-                        transition-all
-                        duration-300
-                      "
-                    >
-
+                    <>
                       {image && (
-                        <div className="
-    relative
-    mx-2 mt-2
-    h-40
-  ">
-                          <div className="
-      relative
-      w-full
-      h-full
-      rounded-2xl
-      overflow-hidden
-      bg-white
-    ">
-                            <img
-                              src={image}
-                              alt={category.name}
-                              className="
-          w-full
-          h-full
-          object-cover
-          transition-transform
-          duration-500
-          group-hover:scale-110
-        "
-                            />
-                          </div>
+                        <div className="mx-2 mt-2 h-44 shrink-0 rounded-2xl overflow-hidden">
+                          <img
+                            src={image}
+                            alt={category.name}
+                            draggable={false}
+                            className="w-full h-full object-contain"
+                          />
                         </div>
                       )}
 
-                      <div className={`${!image} ? : p-4`}>
+                      <div className="p-4">
+                        {/* The image already shows the name */}
+                        {!image && (
+                          <h3 className="text-lg font-semibold text-ink">
+                            {category.name}
+                          </h3>
+                        )}
 
-                        {!image && (<h3 className="
-                          text-lg
-                          font-semibold
-                          text-ink
-                          group-hover:text-teal
-                          transition
-                        ">
-                          {category.name}
-                        </h3>)}
-
-                        <p className="
-                          text-sm
-                          text-slate-soft
-                          mt-2
-                        ">
+                        <p className="text-sm text-slate-soft mt-2">
                           {category.count}{" "}
-                          {category.count === 1
-                            ? "member"
-                            : "members"}
+                          {category.count === 1 ? "member" : "members"}
                         </p>
 
                         {category.keywords.length > 0 && (
-                          <p className="
-                            text-xs
-                            text-slate-soft
-                            mt-3
-                            line-clamp-2
-                          ">
+                          <p className="text-xs text-slate-soft mt-3 line-clamp-2">
                             {category.keywords.join(", ")}
                           </p>
                         )}
 
-                        <span className="
-                          inline-block
-                          text-xs
-                          font-semibold
-                          text-teal
-                          mt-4
-                        ">
+                        <span className="inline-block text-xs font-semibold text-teal mt-4">
                           Explore →
                         </span>
-
                       </div>
-                    </button>
+                    </>
                   );
-                })}
-              </div>
+                }}
+              />
 
               {/* No categories found */}
 
