@@ -6,7 +6,7 @@ const AboutFounder = () => {
       <div className="max-w-5xl mx-auto">
         <p className="eyebrow text-teal mb-3">About the Founder</p>
         <h2 className="font-display font-semibold text-3xl md:text-4xl text-ink mb-10 max-w-2xl">
-          A strategist's mind, a psychologist's read on people.
+          A strategist's mind, a psychologist's read on business.
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-10 items-start">
