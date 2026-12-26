@@ -19,16 +19,16 @@ import Footer from "./components/Footer";
 
 import { AuthProvider } from "./Context/AuthContext";
 
-import MetroLabs from "./Assets/Metrolabs.png";
-import Bhokta from "./Assets/bhokta.png";
-import Halini from "./Assets/HaliniNexes.png"
-import ABC from "./Assets/ABCReality.png"
-import Ocian from "./Assets/ocian oversis.jpg"
-import SRN from "./Assets/SRN paper products.png"
-import Flexi from "./Assets/flexi fee.jpg"
-import Santhosh1 from "./Assets/santhosh.JPG";
-import Santhosh2 from "./Assets/santhoshm.JPG";
-import Santhosh3 from "./Assets/santhosh1.jpeg";
+import MetroLabs from "./Assets/Metrolabs.webp";
+import Bhokta from "./Assets/bhokta.webp";
+import Halini from "./Assets/HaliniNexes.webp"
+import ABC from "./Assets/ABCReality.webp"
+import Ocian from "./Assets/ocian oversis.webp"
+import SRN from "./Assets/SRN paper products.webp"
+import Flexi from "./Assets/flexi fee.webp"
+import Santhosh1 from "./Assets/santhosh.webp";
+import Santhosh2 from "./Assets/santhoshm.webp";
+import Santhosh3 from "./Assets/santhosh1.webp";
 
 import { getAllPersons } from "./Api/index.js";
 

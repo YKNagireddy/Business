@@ -1,4 +1,4 @@
-import santhosh from "./Assets/santhosh1.jpeg";
+import santhosh from "./Assets/santhosh1.webp";
 
 const UserInfo = ({ user }) => (
   <div className="hover:shadow-xl bg-white rounded-xl p-4 sm:p-6 md:p-8 lg:p-10 w-full h-full flex items-center">

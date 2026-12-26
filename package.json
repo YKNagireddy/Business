@@ -47,6 +47,7 @@
     ]
   },
   "devDependencies": {
-    "postcss-loader": "^8.2.0"
+    "postcss-loader": "^8.2.0",
+    "sharp": "^0.35.6"
   }
 }
