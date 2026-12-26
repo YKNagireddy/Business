@@ -29,6 +29,8 @@ import Flexi from "./Assets/flexi fee.webp"
 import Santhosh1 from "./Assets/santhosh.webp";
 import Santhosh2 from "./Assets/santhoshm.webp";
 import Santhosh3 from "./Assets/santhosh1.webp";
+import shooting from "./Assets/Theshootingspot.webp"
+import vyapara from "./Assets/vyaparamithra.webp"
 
 import { getAllPersons } from "./Api/index.js";
 
@@ -101,6 +103,12 @@ function AppContent() {
 
   const companies = [
     {
+      name: "SRN paper products",
+      logo: SRN,
+      tagline:
+        " Manufacturers of Corrugated Products",
+    },
+    {
       name: "MetroLabs",
       logo: MetroLabs,
       tagline:
@@ -119,16 +127,10 @@ function AppContent() {
         "A Real estate venture",
     },
     {
-      name: "Ocian oversisi educational consultancy",
+      name: "Osian overseas educational consultancy",
       logo: Ocian,
       tagline:
         "Educational consultancy",
-    },
-    {
-      name: "SRN paper products",
-      logo: SRN,
-      tagline:
-        " Manufacturers of Corrugated Products",
     },
     {
       name: "Flexifee",
@@ -141,6 +143,16 @@ function AppContent() {
       logo: Bhokta,
       tagline:
         "Corporate data management",
+    },
+    {
+      name: "The shooting spot",
+      logo: shooting,
+      tagline: "Resort and venue",
+    },
+    {
+      name: "Vyapara mithra",
+      logo: vyapara,
+      tagline: "For your business growth",
     },
   ];
 
