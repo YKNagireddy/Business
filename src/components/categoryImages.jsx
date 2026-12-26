@@ -1,31 +1,31 @@
 // PNG files are in src/Assets/Categories (file names as in your folder)
-import AdvertisingAndMarketingImg from "../Assets/Categories/Advertising & Marketing.png";
-import AgricultureImg from "../Assets/Categories/Agriculture.png";
-import AnimalsImg from "../Assets/Categories/Animals.png";
-import ArchitectureAndEngineeringImg from "../Assets/Categories/Architecture & Engineering.png";
-import ArtAndEntertainmentImg from "../Assets/Categories/Art & Entertainment.png";
-import CarAndMotorcycleImg from "../Assets/Categories/Car & Motorcycle.png";
-import ComputerAndProgrammingImg from "../Assets/Categories/Computer & Programming.png";
-import ConstructionImg from "../Assets/Categories/Construction.png";
-import ConsultingImg from "../Assets/Categories/Consulting.png";
-import EmploymentActivitiesImg from "../Assets/Categories/Employment Activities.png";
-import EventAndBusinessServiceImg from "../Assets/Categories/Event & Business Services.png";
-import FinanceAndInsuranceImg from "../Assets/Categories/Finance & Insurance.png";
-import FoodAndBeverageImg from "../Assets/Categories/Food & Beverage.png";
-import HealthAndWellnessImg from "../Assets/Categories/Health & Wellness.png";
-import LegalAndAccountingImg from "../Assets/Categories/Legal & Accounting.png";
-import ManufacturingImg from "../Assets/Categories/Manufacturing.png";
-import OrganizationsAndOthersImg from "../Assets/Categories/Organizations & Others.png";
-import PersonalServicesImg from "../Assets/Categories/Personal Services.png";
-import RealEstateServicesImg from "../Assets/Categories/Real Estate Services.png";
-import RepairImg from "../Assets/Categories/Repair.png";
-import RetailImg from "../Assets/Categories/Retail.png";
-import SecurityAndInvestigationImg from "../Assets/Categories/Security & Investigation.png";
-import SportsAndLeisureImg from "../Assets/Categories/Sports & Leisure.png";
-import TelecommunicationsImg from "../Assets/Categories/Telecommunications.png";
-import TrainingAndCoachingImg from "../Assets/Categories/Training & Coaching.png";
-import TransportAndShippingImg from "../Assets/Categories/Transport & Shipping.png";
-import TravelImg from "../Assets/Categories/Travel.png";
+import AdvertisingAndMarketingImg from "../Assets/Categories/Advertising & Marketing.webp";
+import AgricultureImg from "../Assets/Categories/Agriculture.webp";
+import AnimalsImg from "../Assets/Categories/Animals.webp";
+import ArchitectureAndEngineeringImg from "../Assets/Categories/Architecture & Engineering.webp";
+import ArtAndEntertainmentImg from "../Assets/Categories/Art & Entertainment.webp";
+import CarAndMotorcycleImg from "../Assets/Categories/Car & Motorcycle.webp";
+import ComputerAndProgrammingImg from "../Assets/Categories/Computer & Programming.webp";
+import ConstructionImg from "../Assets/Categories/Construction.webp";
+import ConsultingImg from "../Assets/Categories/Consulting.webp";
+import EmploymentActivitiesImg from "../Assets/Categories/Employment Activities.webp";
+import EventAndBusinessServiceImg from "../Assets/Categories/Event & Business Services.webp";
+import FinanceAndInsuranceImg from "../Assets/Categories/Finance & Insurance.webp";
+import FoodAndBeverageImg from "../Assets/Categories/Food & Beverage.webp";
+import HealthAndWellnessImg from "../Assets/Categories/Health & Wellness.webp";
+import LegalAndAccountingImg from "../Assets/Categories/Legal & Accounting.webp";
+import ManufacturingImg from "../Assets/Categories/Manufacturing.webp";
+import OrganizationsAndOthersImg from "../Assets/Categories/Organizations & Others.webp";
+import PersonalServicesImg from "../Assets/Categories/Personal Services.webp";
+import RealEstateServicesImg from "../Assets/Categories/Real Estate Services.webp";
+import RepairImg from "../Assets/Categories/Repair.webp";
+import RetailImg from "../Assets/Categories/Retail.webp";
+import SecurityAndInvestigationImg from "../Assets/Categories/Security & Investigation.webp";
+import SportsAndLeisureImg from "../Assets/Categories/Sports & Leisure.webp";
+import TelecommunicationsImg from "../Assets/Categories/Telecommunications.webp";
+import TrainingAndCoachingImg from "../Assets/Categories/Training & Coaching.webp";
+import TransportAndShippingImg from "../Assets/Categories/Transport & Shipping.webp";
+import TravelImg from "../Assets/Categories/Travel.webp";
 
 // Category name  ->  image
 export const CATEGORY_IMAGES = {
